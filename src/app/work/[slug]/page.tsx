@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/projects";
-import { getProjectImages } from "@/lib/project-images";
-import { slotFile } from "@/lib/image-names";
+import { getMainImage } from "@/lib/project-images";
 import { site } from "@/config/site";
 import { CtaBand, PageHero, Section, wrap } from "@/components/sections/ui";
 
@@ -19,35 +18,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return p ? { title: p.title, description: p.summary } : {};
 }
 
-function Pic({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+// The one picture for a project. Until main.png is uploaded a labelled frame shows (switch off with site.showImagePlaceholders).
+function MainImage({ src, title, noun }: { src?: string; title: string; noun: string }) {
+  if (src) {
+    return (
+      <figure className="overflow-hidden rounded-xl border border-line bg-card">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={`${title} ${noun} preview`} className="w-full" />
+      </figure>
+    );
+  }
+  if (!site.showImagePlaceholders) return null;
   return (
-    <figure className={`overflow-hidden rounded-xl border border-line bg-card ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" className="w-full" />
-    </figure>
-  );
-}
-
-// The labelled frame shown until a picture is uploaded (switch off with site.showImagePlaceholders in src/config/site.ts).
-function Frame({ label, file, className = "" }: { label: string; file: string; className?: string }) {
-  return (
-    <div className={`grid aspect-[16/9] place-items-center rounded-xl border border-dashed border-line bg-card p-6 text-center ${className}`} role="img" aria-label={`${label}: image to be added`}>
+    <div className="grid aspect-[16/9] place-items-center rounded-xl border border-dashed border-line bg-card p-6 text-center" role="img" aria-label={`${title}: image to be added`}>
       <div>
-        <p className="font-display text-lg font-bold text-brand-muted-text sm:text-2xl">{label}</p>
+        <p className="font-display text-lg font-bold text-brand-muted-text sm:text-2xl">{title}</p>
         <p className="mt-2 text-sm text-muted">Image to be added</p>
-        <p className="mt-3 font-mono text-xs text-muted">{file}.png</p>
+        <p className="mt-3 font-mono text-xs text-muted">main.png</p>
       </div>
     </div>
-  );
-}
-
-// One slot: the uploaded picture(s) if there are any, otherwise the frame (or nothing when placeholders are off).
-function Slot({ pics, label, file, alt, className = "" }: { pics: string[]; label: string; file: string; alt: string; className?: string }) {
-  if (pics.length === 0) return site.showImagePlaceholders ? <Frame label={label} file={file} className={className} /> : null;
-  return (
-    <>
-      {pics.map((src, i) => <Pic key={src} src={src} alt={pics.length > 1 ? `${alt} (${i + 1})` : alt} className={className} />)}
-    </>
   );
 }
 
@@ -55,11 +44,8 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
   const p = find((await params).slug);
   if (!p) notFound();
   const isBranding = p.category === "Branding";
-  const items = isBranding ? (p.servicesDelivered ?? []) : (p.screens ?? []);
-  const img = getProjectImages(p.slug, items.length);
   const noun = isBranding ? "brand identity" : "website";
-  const ph = site.showImagePlaceholders;
-  const one = (src?: string) => (src ? [src] : []);
+  const img = getMainImage(p.slug);
 
   const facts: [string, string | undefined][] = [
     ["Client", p.client],
@@ -70,18 +56,12 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
   ];
   const blocks: [string, string | undefined][] = [["Objective", p.objective], ["Challenge", p.challenge], ["Solution", p.solution]];
 
-  // Branding: with placeholders on, every deliverable gets its own numbered section (a frame until the picture is added).
-  // With placeholders off, only deliverables that have a picture get a section and the rest are listed.
-  const slots = img.sections.map((pics, i) => ({ n: i + 1, title: items[i] ?? `Screen ${i + 1}`, pics }));
-  const brandingSections = slots.filter((s) => ph || s.pics.length > 0);
-  const withoutImages = slots.filter((s) => !ph && s.pics.length === 0);
-
   return (
     <>
       <PageHero title={p.title} intro={p.summary} />
-      {isBranding && (img.header || ph) && (
+      {(img || site.showImagePlaceholders) && (
         <div className={`${wrap} pt-10`}>
-          <Slot pics={one(img.header)} label="Header" file="header" alt={`${p.title} ${noun}: header`} />
+          <MainImage src={img} title={p.title} noun={noun} />
         </div>
       )}
       <Section>
@@ -100,10 +80,10 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
           {blocks.filter(([, v]) => v).map(([h, v]) => (
             <div key={h}><h2 className="font-display text-xl font-bold">{h}</h2><p className="mt-2 text-muted">{v}</p></div>
           ))}
-          {isBranding && withoutImages.length > 0 && (
+          {isBranding && p.servicesDelivered && p.servicesDelivered.length > 0 && (
             <div>
-              <h2 className="font-display text-xl font-bold">{brandingSections.length > 0 ? "Also covered" : "What I worked on"}</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">{withoutImages.map((s) => <li key={s.n}>{s.title}</li>)}</ul>
+              <h2 className="font-display text-xl font-bold">What was covered</h2>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">{p.servicesDelivered.map((s) => <li key={s}>{s}</li>)}</ul>
             </div>
           )}
           {p.outcomes && p.outcomes.length > 0 && (
@@ -111,50 +91,6 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
           )}
         </div>
       </Section>
-
-      {isBranding && brandingSections.map((s, idx) => (
-        <section key={s.n} className={idx % 2 === 0 ? "border-y border-line bg-bg-2" : ""}>
-          <div className={`${wrap} py-14 lg:py-20`}>
-            <div className="mb-8 flex items-baseline gap-4" data-reveal="left">
-              <span className="font-display text-sm font-bold text-accent">{String(s.n).padStart(2, "0")}</span>
-              <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{s.title}</h2>
-            </div>
-            <div className={`grid gap-6 ${s.pics.length > 1 ? "md:grid-cols-2" : ""}`}>
-              {s.pics.length === 0 ? (
-                <Frame label={s.title} file={slotFile(s.n, s.title)} />
-              ) : (
-                s.pics.map((src, i) => (
-                  <Pic key={src} src={src} alt={`${p.title} ${noun}: ${s.title.toLowerCase()}${s.pics.length > 1 ? ` (${i + 1})` : ""}`}
-                    className={s.pics.length > 1 && s.pics.length % 2 === 1 && i === 0 ? "md:col-span-2" : ""} />
-                ))
-              )}
-            </div>
-          </div>
-        </section>
-      ))}
-
-      {isBranding && (img.footer || img.contact || ph) && (
-        <Section>
-          <div className="grid gap-6">
-            <Slot pics={one(img.footer)} label="Footer" file="footer" alt={`${p.title} ${noun}: closing`} />
-            <Slot pics={one(img.contact)} label="Contact" file="contact" alt={`${p.title} ${noun}: contact`} />
-          </div>
-        </Section>
-      )}
-
-      {!isBranding && (ph || img.header || img.main || img.footer || img.contact || img.shots.length > 0) && (
-        <Section title="The website" tone="alt">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Slot pics={one(img.header)} label="Header" file="header" alt={`${p.title} website: header`} className="md:col-span-2" />
-            <Slot pics={one(img.main)} label="Main" file="main" alt={`${p.title} website: main screen`} className="md:col-span-2" />
-            {slots.map((s) => (
-              <Slot key={s.n} pics={s.pics} label={s.title} file={slotFile(s.n, s.title)} alt={`${p.title} website: ${s.title.toLowerCase()}`} />
-            ))}
-            <Slot pics={one(img.footer)} label="Footer" file="footer" alt={`${p.title} website: footer`} className="md:col-span-2" />
-            <Slot pics={one(img.contact)} label="Contact" file="contact" alt={`${p.title} website: contact`} className="md:col-span-2" />
-          </div>
-        </Section>
-      )}
       <CtaBand />
     </>
   );

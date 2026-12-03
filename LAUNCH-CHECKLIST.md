@@ -3,7 +3,7 @@
 Everything the site still needs from the company. Anything left empty stays hidden, so nothing fake is published.
 
 ## 1. Business details (`src/config/site.ts`)
-- [x] Public business email (Osenih70@gmail.com, set in `src/config/site.ts`)
+- [x] Public business email (info@mkvineglobal.com, set in `src/config/site.ts`)
 - [ ] Phone number
 - [x] WhatsApp link (+44 7523 640950)
 - [ ] Business address (field exists, no place on the site shows it yet)

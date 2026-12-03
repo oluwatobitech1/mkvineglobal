@@ -3,7 +3,7 @@ import Link from "next/link";
 import { projects } from "@/content/projects";
 import { CtaBand, PageHero, Section } from "@/components/sections/ui";
 import { WorkGrid } from "@/components/sections/WorkGrid";
-import { getProjectImages } from "@/lib/project-images";
+import { getMainImage } from "@/lib/project-images";
 
 export const metadata: Metadata = { title: "Our Work", description: "Selected projects from MKVine Design Agency." };
 
@@ -19,8 +19,15 @@ export default function Work() {
             <Link href="/start-project" className="btn-primary mt-6">Start a Project</Link>
           </div>
         ) : (
-          <WorkGrid projects={projects.map((p) => { const i = getProjectImages(p.slug, p.category === "Branding" ? (p.servicesDelivered?.length ?? 0) : 0); return { ...p, image: p.image ?? i.header ?? i.main ?? i.shots[0] ?? i.sections.flat()[0] }; })} />
+          <WorkGrid projects={projects.map((p) => ({ ...p, image: p.image ?? getMainImage(p.slug) }))} />
         )}
+      </Section>
+      <Section tone="alt" title="Live applications">
+        <div className="max-w-xl rounded-xl border border-dashed border-line bg-card p-8">
+          <p className="font-display text-sm font-bold uppercase tracking-wide text-accent">Coming soon</p>
+          <p className="mt-3 text-muted">Working demo apps you can click through are on the way. Check back soon, or tell us what you would like built.</p>
+          <Link href="/start-project" className="btn-ghost mt-6">Start a Project</Link>
+        </div>
       </Section>
       <CtaBand />
     </>
