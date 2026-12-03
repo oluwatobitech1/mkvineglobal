@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/42gyhffua4mc6.css","style"]
+:HL["/_next/static/media/bricolage_grotesque-s.p.1iqnhac4m3hwo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/instrument_sans-s.p.3h2wr6o8p949u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/brand/logo.png","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"doc","t":"d","k":"cookies","s":["about","contact","faq","insights","pricing","reviews","services","start-project","team","work"]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(legal)","h":64,"c":"$Q2"}]]
+0:{"b":"f9-gqp_HikHnM2pEMPhwt","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

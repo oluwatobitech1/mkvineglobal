@@ -1,0 +1,5 @@
+:HL["/_next/static/chunks/42gyhffua4mc6.css","style"]
+:HL["/brand/logo.png","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"f9-gqp_HikHnM2pEMPhwt","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
