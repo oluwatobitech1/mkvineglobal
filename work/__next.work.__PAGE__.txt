@@ -2,7 +2,7 @@
 3:"/_next/static/chunks/17410wn2tkjo_.js"
 4:I[39756,["$3"],"default"]
 5:I[37457,["$3"],"default"]
-a:"/_next/static/chunks/2gkt8l8r4tuke.js"
+a:"/_next/static/chunks/2gkt8l8r4tuke-p1.js"
 b:I[97141,["$3","$a"],"WorkGrid"]
 11:"ViewportBoundary"
 12:I[97367,["$3"],"$11"]
@@ -20,7 +20,7 @@ b:I[97141,["$3","$a"],"WorkGrid"]
 1b:I[97367,["$3"],"OutletBoundary"]
 c:["$","section",null,{"className":"border-y border-line bg-bg-2","children":["$","div",null,{"className":"mx-auto max-w-7xl px-5 lg:px-8 py-16 lg:py-24","children":[false,["$","div",null,{"className":"mb-10 max-w-2xl","data-reveal":"left","children":[["$","h2",null,{"className":"font-display text-3xl font-bold tracking-tight sm:text-4xl","children":"Live applications"}],"$undefined"]}],["$","div",null,{"className":"max-w-xl rounded-xl border border-dashed border-line bg-card p-8","children":[["$","p",null,{"className":"font-display text-sm font-bold uppercase tracking-wide text-accent","children":"Coming soon"}],["$","p",null,{"className":"mt-3 text-muted","children":"Working demo apps you can click through are on the way. Check back soon, or tell us what you would like built."}],["$","$L1a",null,{"href":"/start-project","className":"btn-ghost mt-6","children":"Start a Project"}]]}]]}]}]
 d:["$","section",null,{"className":"relative overflow-hidden border-t border-line","children":[null,["$","div",null,{"aria-hidden":true,"className":"pointer-events-none absolute inset-0","data-anim":true,"children":["$","div",null,{"className":"par absolute -right-32 -top-24 h-[30rem] w-[30rem]","data-parallax":"0.1","children":["$","div",null,{"className":"blob inset-0","style":{"background":"radial-gradient(closest-side, rgba(6,94,254,.22), transparent)","--t":"22s"}}]}]}],["$","div",null,{"className":"mx-auto max-w-7xl px-5 lg:px-8 relative py-20 lg:py-28","children":[["$","h2",null,{"className":"max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl","data-reveal":"left","children":"Have an Idea? Let’s Build Something Meaningful."}],["$","p",null,{"className":"mt-5 max-w-xl text-muted","data-reveal":"right","data-delay":"120","children":"Tell us about your new brand, website, application or creative project and we’ll take it from there."}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","data-reveal":true,"data-delay":"240","children":[["$","$L1a",null,{"href":"/start-project","className":"btn-primary","children":"Start a Project"}],["$","$L1a",null,{"href":"/contact","className":"btn-ghost","children":"Contact us"}]]}]]}]]}]
-e:["$","script","script-0",{"src":"/_next/static/chunks/2gkt8l8r4tuke.js","async":true}]
+e:["$","script","script-0",{"src":"/_next/static/chunks/2gkt8l8r4tuke-p1.js","async":true}]
 f:["$","$L1b",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
 19:true
 8:300
